@@ -1,0 +1,4 @@
+expression DataFolder = "C:\data-analyst-portfolio\01-customer-churn-analysis\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: dea82b90-013c-5168-9947-6e9bb8dd2abb
+
+	annotation PBI_ResultType = Text

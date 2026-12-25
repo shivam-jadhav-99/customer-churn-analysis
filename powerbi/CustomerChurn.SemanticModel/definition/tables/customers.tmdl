@@ -1,0 +1,195 @@
+table customers
+	lineageTag: af3e7273-3739-5c43-89ea-f318faba8e9d
+
+	measure 'Customers' = COUNTROWS(customers)
+		formatString: #,##0
+		lineageTag: a7402a4a-2743-5c19-a40b-fd51ace9844b
+
+	measure 'Churned Customers' = SUM(customers[churned])
+		formatString: #,##0
+		lineageTag: bdec2997-113e-5073-b9ba-e916debab7ca
+
+	measure 'Churn Rate' = DIVIDE([Churned Customers], [Customers])
+		formatString: 0.0%
+		lineageTag: 8fe6a58c-5b38-5ea5-850f-bb986b8eb271
+
+	measure 'Monthly Revenue Lost' = CALCULATE(SUM(customers[monthly_charges]), customers[churned] = 1)
+		formatString: \$#,##0
+		lineageTag: be3b880d-16c7-5d17-b0c0-83063757bdf8
+
+	measure 'High-Risk Active Customers' = CALCULATE([Customers], customers[churned] = 0, customers[risk_band] = "High")
+		formatString: #,##0
+		lineageTag: a661c993-91aa-55ef-9ef6-601e01b5fc90
+
+	measure 'Active Customers' = CALCULATE([Customers], customers[churned] = 0)
+		formatString: #,##0
+		lineageTag: 7d9fb75c-3df8-5208-9a34-00f1010a70be
+
+	measure 'Monthly Revenue at Risk' = CALCULATE(SUM(customers[monthly_charges]), customers[churned] = 0, customers[risk_band] = "High")
+		formatString: \$#,##0
+		lineageTag: e7924fcb-d23f-5566-9c5e-b82b8525c8e4
+
+	measure 'Active Monthly Charge' = CALCULATE(SUM(customers[monthly_charges]), customers[churned] = 0)
+		formatString: \$#,##0.00
+		lineageTag: e68befb4-d91f-5cd5-a31b-8ff5462fff8f
+
+	measure 'Churn Risk Score' = CALCULATE(AVERAGE(customers[churn_probability]), customers[churned] = 0)
+		formatString: 0%
+		lineageTag: 62e8bf12-c288-5915-aaae-d3e2f2f580cb
+
+	column customer_id
+		dataType: string
+		isKey
+		lineageTag: 33dd6447-a2f2-5725-b559-cf437597b03a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column gender
+		dataType: string
+		lineageTag: ceca2c82-74e7-5424-88fb-1ec204456944
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = User
+
+	column age_group
+		dataType: string
+		lineageTag: e464052c-1a5f-58c2-9d15-f62e3d24a5c4
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = User
+
+	column partner
+		dataType: string
+		lineageTag: c506c6e8-6031-590b-80c8-39bfb298929a
+		summarizeBy: none
+		sourceColumn: partner
+
+		annotation SummarizationSetBy = User
+
+	column dependents
+		dataType: string
+		lineageTag: 0b4faa6e-6e98-5c0b-ab5c-04e21a4aea97
+		summarizeBy: none
+		sourceColumn: dependents
+
+		annotation SummarizationSetBy = User
+
+	column tenure_months
+		dataType: int64
+		lineageTag: 9715f26b-30e6-533a-89ba-6a8c11a5270e
+		summarizeBy: none
+		sourceColumn: tenure_months
+
+		annotation SummarizationSetBy = User
+
+	column tenure_band
+		dataType: string
+		lineageTag: 1b0f2b10-948e-5a70-bc68-e886f3fa774e
+		summarizeBy: none
+		sourceColumn: tenure_band
+
+		annotation SummarizationSetBy = User
+
+	column internet_service
+		dataType: string
+		lineageTag: ff29d6f9-74f8-5138-a02e-7465c77508be
+		summarizeBy: none
+		sourceColumn: internet_service
+
+		annotation SummarizationSetBy = User
+
+	column online_security
+		dataType: string
+		lineageTag: d32bd2fd-f242-5cd3-b686-89b45c2a74a1
+		summarizeBy: none
+		sourceColumn: online_security
+
+		annotation SummarizationSetBy = User
+
+	column tech_support
+		dataType: string
+		lineageTag: d32fa856-2225-5c02-a67a-38b5321936db
+		summarizeBy: none
+		sourceColumn: tech_support
+
+		annotation SummarizationSetBy = User
+
+	column contract
+		dataType: string
+		lineageTag: 503ebe86-4854-5183-a533-cc69cb132b23
+		summarizeBy: none
+		sourceColumn: contract
+
+		annotation SummarizationSetBy = User
+
+	column paperless_billing
+		dataType: string
+		lineageTag: 3a5eecf3-b9cf-5be1-8dd4-e3a04a538432
+		summarizeBy: none
+		sourceColumn: paperless_billing
+
+		annotation SummarizationSetBy = User
+
+	column payment_method
+		dataType: string
+		lineageTag: ce0e72f3-094b-5ae6-a969-06a6de43db32
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = User
+
+	column monthly_charges
+		dataType: double
+		lineageTag: 720d5f49-4d3c-5ab4-a80d-1a7991725d31
+		summarizeBy: none
+		sourceColumn: monthly_charges
+
+		annotation SummarizationSetBy = User
+
+	column total_charges
+		dataType: double
+		lineageTag: c11bd346-7025-51ff-8d2d-3ed193dfec1e
+		summarizeBy: none
+		sourceColumn: total_charges
+
+		annotation SummarizationSetBy = User
+
+	column churned
+		dataType: int64
+		lineageTag: 445f6f5a-3179-52f8-b566-ab742da29470
+		summarizeBy: none
+		sourceColumn: churned
+
+		annotation SummarizationSetBy = User
+
+	column churn_probability
+		dataType: double
+		lineageTag: c7f5afcd-626b-5a98-a362-bcff860174aa
+		summarizeBy: none
+		sourceColumn: churn_probability
+
+		annotation SummarizationSetBy = User
+
+	column risk_band
+		dataType: string
+		lineageTag: bc42af35-aedc-504c-850f-2ce5f2576cb9
+		summarizeBy: none
+		sourceColumn: risk_band
+
+		annotation SummarizationSetBy = User
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"customer_id", type text}, {"gender", type text}, {"age_group", type text}, {"partner", type text}, {"dependents", type text}, {"tenure_months", Int64.Type}, {"tenure_band", type text}, {"internet_service", type text}, {"online_security", type text}, {"tech_support", type text}, {"contract", type text}, {"paperless_billing", type text}, {"payment_method", type text}, {"monthly_charges", type number}, {"total_charges", type number}, {"churned", Int64.Type}, {"churn_probability", type number}, {"risk_band", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
